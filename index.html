@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kryxi</title>
-    <link rel="icon" type="image/png" href="assets/icon.webp">
+    <link rel="icon" type="image/png" href="assets/icon.gif">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- FontAwesome Icons -->
@@ -13,223 +13,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --accent-color: #ffffff;
-            --card-bg: rgba(15, 15, 15, 0.30);
-            --card-border: rgba(255, 255, 255, 0.08);
-            --glow-strength: 14px;
-        }
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            user-select: none;
-            -webkit-user-select: none;
-        }
-        body, html {
-            width: 100%;
-            height: 100%;
-            overflow: hidden;
-            background-color: #050505;
-            font-family: 'Inter', sans-serif;
-            color: #ffffff;
-        }
-        .font-mono-custom {
-            font-family: 'JetBrains Mono', monospace;
-        }
-        /* Background Video & Image */
-        #bg-media-container {
-            position: fixed;
-            inset: 0;
-            z-index: 0;
-            overflow: hidden;
-            background: #050505;
-        }
-        #bg-video, #bg-image {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            object-fit: cover;
-            z-index: 0;
-        }
-        /* Subtle Scanlines & Vignette */
-        .vignette-overlay {
-            position: fixed;
-            inset: 0;
-            z-index: 1;
-            pointer-events: none;
-            background: radial-gradient(circle at center, transparent 35%, rgba(0, 0, 0, 0.85) 100%);
-        }
-        .scanlines {
-            position: fixed;
-            inset: 0;
-            z-index: 2;
-            pointer-events: none;
-            background: linear-gradient(
-                rgba(18, 16, 16, 0) 50%, 
-                rgba(0, 0, 0, 0.25) 50%
-            );
-            background-size: 100% 4px;
-            opacity: 0.35;
-        }
-        /* Click to Enter Overlay */
-        #enter-screen {
-            position: fixed;
-            inset: 0;
-            z-index: 50;
-            background-color: rgba(5, 5, 5, 0.94);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.8s;
-        }
-        #enter-screen.hidden-overlay {
-            opacity: 0;
-            visibility: hidden;
-            pointer-events: none;
-        }
-        .enter-text {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 1.05rem;
-            letter-spacing: 0.2em;
-            color: #ffffff;
-            text-shadow: 0 0 15px rgba(255, 255, 255, 0.7);
-            animation: pulseGlow 2.2s infinite ease-in-out;
-        }
-        @keyframes pulseGlow {
-            0%, 100% { opacity: 0.45; transform: scale(0.98); }
-            50% { opacity: 1; transform: scale(1.02); }
-        }
-        /* Main Glass Card - Világító széllel */
-        .profile-card {
-            background: var(--card-bg);
-            backdrop-filter: blur(6px);
-            -webkit-backdrop-filter: blur(6px);
-            border: 1px solid rgba(255, 255, 255, 0.38);
-            box-shadow: 
-                0 0 22px rgba(255, 255, 255, 0.16),
-                0 0 45px rgba(255, 255, 255, 0.06),
-                inset 0 0 14px rgba(255, 255, 255, 0.08),
-                0 25px 50px -12px rgba(0, 0, 0, 0.85);
-            transition: transform 0.15s ease-out, box-shadow 0.3s ease, border-color 0.3s ease;
-            transform-style: preserve-3d;
-        }
-        .profile-card:hover {
-            border-color: rgba(255, 255, 255, 0.55);
-            box-shadow: 
-                0 0 30px rgba(255, 255, 255, 0.24),
-                0 0 60px rgba(255, 255, 255, 0.1),
-                inset 0 0 18px rgba(255, 255, 255, 0.12),
-                0 25px 50px -12px rgba(0, 0, 0, 0.85);
-        }
-        /* Username Glow */
-        .username-glow {
-            color: var(--accent-color);
-            text-shadow: 0 0 var(--glow-strength) rgba(255, 255, 255, 0.65), 0 0 26px rgba(255, 255, 255, 0.25);
-        }
-        /* Avatar Ring */
-        .avatar-wrapper {
-            position: relative;
-        }
-        .avatar-ring {
-            position: absolute;
-            inset: -3px;
-            border-radius: 9999px;
-            background: linear-gradient(135deg, rgba(255,255,255,0.6), rgba(255,255,255,0.05), rgba(255,255,255,0.4));
-            z-index: -1;
-            animation: spinSlow 8s linear infinite;
-        }
-        @keyframes spinSlow {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-        }
-        /* Social Icon Hover */
-        .social-btn {
-            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-            color: rgba(255, 255, 255, 0.75);
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.06);
-        }
-        .social-btn:hover {
-            color: #ffffff;
-            background: rgba(255, 255, 255, 0.12);
-            border-color: rgba(255, 255, 255, 0.3);
-            transform: translateY(-2px) scale(1.06);
-            box-shadow: 0 0 16px rgba(255, 255, 255, 0.25);
-        }
-        /* Custom Range Slider */
-        input[type="range"] {
-            -webkit-appearance: none;
-            appearance: none;
-            background: rgba(255, 255, 255, 0.15);
-            height: 4px;
-            border-radius: 999px;
-            cursor: pointer;
-        }
-        input[type="range"]::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            appearance: none;
-            width: 11px;
-            height: 11px;
-            border-radius: 50%;
-            background: #ffffff;
-            box-shadow: 0 0 8px rgba(255,255,255,0.8);
-            cursor: pointer;
-            transition: transform 0.15s;
-        }
-        input[type="range"]::-webkit-slider-thumb:hover {
-            transform: scale(1.25);
-        }
-        /* Particle Canvas */
-        #particles-canvas {
-            position: fixed;
-            inset: 0;
-            z-index: 3;
-            pointer-events: none;
-        }
-        /* Typing Cursor */
-        .cursor-blink {
-            animation: blink 1s step-end infinite;
-        }
-        @keyframes blink {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0; }
-        }
-        /* Toast Notification */
-        #toast {
-            position: fixed;
-            bottom: 20px;
-            left: 50%;
-            transform: translateX(-50%) translateY(80px);
-            z-index: 100;
-            background: rgba(20, 20, 20, 0.9);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            backdrop-filter: blur(12px);
-            padding: 8px 16px;
-            border-radius: 9999px;
-            font-size: 0.8rem;
-            color: #fff;
-            opacity: 0;
-            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-            pointer-events: none;
-        }
-        #toast.show {
-            transform: translateX(-50%) translateY(0);
-            opacity: 1;
-        }
-        /* Oxygen Black - https://www.cursors-4u.com/cursor/oxygen-black-11 */
-* {
-  cursor: url('https://cdn.cursors-4u.net/previews/oxygen-black-7057c7a9-32.webp') 32 32, auto !important;
-}
-/* End www.Cursors-4U.com Code */
-    </style>
+    <!-- Saját CSS -->
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <!-- Click to Enter Screen -->
@@ -237,11 +22,11 @@
         <span class="enter-text">click to enter...</span>
     </div>
 
-    <!-- Background Video & Image -->
     <div id="bg-media-container">
-         <video id="bg-video" autoplay loop muted playsinline webkit-playsinline preload="auto">
+        <video id="bg-video" loop muted playsinline webkit-playsinline preload="metadata">
             <source src="assets/background.mp4" type="video/mp4">
         </video>
+    </div>
 
     <!-- Overlays & Particle Effect -->
     <div class="vignette-overlay"></div>
@@ -281,7 +66,7 @@
                 <span id="status-dot" class="absolute bottom-0.5 right-0.5 w-3.5 h-3.5 rounded-full bg-emerald-400 border-[2.5px] border-[#0d0d0d] shadow-[0_0_8px_#34d399]" title="Online"></span>
             </div>
 
-           <!-- Username with Typewriter Effect (tökéletesen középre igazítva) -->
+            <!-- Username with Typewriter Effect (tökéletesen középre igazítva) -->
             <div class="w-full flex flex-col items-center justify-center mb-1">
                 <div class="flex items-center justify-center min-h-[32px] w-full">
                     <h1 class="relative inline-flex items-center justify-center text-xl sm:text-2xl font-bold tracking-tight username-glow">
@@ -368,7 +153,7 @@
             albumArtUrl: "assets/albummm.png",
             songTitle: "Drowning - Amotti",
             accentColor: "#ffffff",
-            cardOpacity: 0.45,
+            cardOpacity: 0.30,
             showPresence: true,
             showParticles: false,
             enableTilt: true,
@@ -401,7 +186,8 @@
         // ==========================================
         // INITIALIZATION
         // ==========================================
-        function init() {
+
+           function init() {
             applyConfigToDOM();
             initViewsCounter();
             initParticles();
@@ -411,8 +197,8 @@
 
             const video = document.getElementById('bg-video');
             if (video) {
-                video.muted = true;
-                video.play().catch(() => {});
+                video.pause();
+                video.currentTime = 0;
             }
         }
 
@@ -485,7 +271,7 @@
             tick();
         }
 
-// ==========================================
+        // ==========================================
         // VALÓDI ÉLŐ GLOBÁLIS SZÁMLÁLÓ (FIREBASE)
         // ==========================================
         const FIREBASE_DB_URL = "https://kryxis-f67f2-default-rtdb.europe-west1.firebasedatabase.app";
@@ -495,12 +281,10 @@
             const url = `${FIREBASE_DB_URL}/views.json`;
 
             try {
-                // 1. Lekérjük az aktuális közös számot (ha még nincs, 0-ról indul)
                 const getRes = await fetch(url, { cache: 'no-store' });
                 const currentViews = await getRes.json();
                 const nextViews = (typeof currentViews === 'number' ? currentViews : 0) + 1;
 
-                // 2. Elmentjük a +1-gyel növelt értéket a közös adatbázisba
                 const putRes = await fetch(url, {
                     method: 'PUT',
                     headers: { 'Content-Type': 'application/json' },
@@ -508,13 +292,13 @@
                 });
                 const savedViews = await putRes.json();
 
-                // 3. Kiírjuk a kártyára
                 counterEl.textContent = savedViews.toLocaleString();
             } catch (err) {
                 console.error("Számláló hiba:", err);
                 counterEl.textContent = "0";
             }
         }
+
         // ==========================================
         // LIVE DISCORD PRESENCE (LANYARD API)
         // ==========================================
@@ -595,8 +379,8 @@
 
             const video = document.getElementById('bg-video');
             if (video) {
-            video.muted = true;
-            video.play().catch(() => {});
+                video.muted = true;
+                video.play().catch(() => {});
             }
 
             const audio = document.getElementById('bg-audio');
@@ -729,6 +513,78 @@
         }
 
         init();
+
+        // ==========================================
+        // ANIMÁLT FAVICON (KÖR ALAKÚ, ÁTLÁTSZÓ SARKOKKAL)
+        // ==========================================
+       // ==========================================
+        // ANIMÁLT FAVICON (FORGÓ FEKETE PECSÉT + PIPA)
+        // ==========================================
+        function startAnimatedFavicon() {
+            const canvas = document.createElement("canvas");
+            canvas.width = 64;
+            canvas.height = 64;
+            const ctx = canvas.getContext("2d");
+            let angle = 0;
+            let lastUrl = null;
+
+            function renderFrame() {
+                ctx.clearRect(0, 0, 64, 64);
+
+                // 1. Forgó fekete hullámos pecsét (badge)
+                ctx.save();
+                ctx.translate(32, 32);
+                ctx.rotate(angle);
+                ctx.fillStyle = "#000000";
+                ctx.beginPath();
+                const spikes = 12;
+                const outerRadius = 29;
+                const innerRadius = 25;
+                for (let i = 0; i < spikes * 2; i++) {
+                    const r = i % 2 === 0 ? outerRadius : innerRadius;
+                    const a = (i * Math.PI) / spikes;
+                    const x = Math.cos(a) * r;
+                    const y = Math.sin(a) * r;
+                    if (i === 0) ctx.moveTo(x, y);
+                    else ctx.lineTo(x, y);
+                }
+                ctx.closePath();
+                ctx.fill();
+                ctx.restore();
+
+                // 2. Fixen álló fehér pipa a közepén (ha a pipát is forgatnád, tedd a restore() elé)
+                ctx.strokeStyle = "#ffffff";
+                ctx.lineWidth = 6.5;
+                ctx.lineCap = "round";
+                ctx.lineJoin = "round";
+                ctx.beginPath();
+                ctx.moveTo(21, 33);
+                ctx.lineTo(29, 41);
+                ctx.lineTo(44, 24);
+                ctx.stroke();
+
+                // 3. Favicon cseréje Blob URL-lel (Brave/Chrome kompatibilis)
+                canvas.toBlob((blob) => {
+                    if (!blob) return;
+                    const newUrl = URL.createObjectURL(blob);
+                    let link = document.querySelector("link[rel*='icon']");
+                    if (!link) {
+                        link = document.createElement("link");
+                        link.rel = "icon";
+                        document.head.appendChild(link);
+                    }
+                    link.type = "image/png";
+                    link.href = newUrl;
+                    if (lastUrl) URL.revokeObjectURL(lastUrl);
+                    lastUrl = newUrl;
+                }, "image/png");
+
+                angle += 0.25;
+            }
+
+            renderFrame();
+            setInterval(renderFrame, 250);
+        }
     </script>
 </body>
 </html>
