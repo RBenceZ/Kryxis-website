@@ -61,7 +61,7 @@
             <!-- Avatar -->
             <div class="avatar-wrapper mb-3">
                 <div class="avatar-ring"></div>
-                <img id="display-avatar" src="assets/pfp.webp" alt="Avatar" class="w-20 h-20 sm:w-[88px] sm:h-[88px] rounded-full object-cover border-2 border-black/80 shadow-xl">
+                <img id="display-avatar" src="assets/pfp.gif" alt="Avatar" class="w-20 h-20 sm:w-[88px] sm:h-[88px] rounded-full object-cover border-2 border-black/80 shadow-xl">
                 <!-- Online Status Indicator -->
                 <span id="status-dot" class="absolute bottom-0.5 right-0.5 w-3.5 h-3.5 rounded-full bg-emerald-400 border-[2.5px] border-[#0d0d0d] shadow-[0_0_8px_#34d399]" title="Online"></span>
             </div>
@@ -90,7 +90,7 @@
             <!-- Discord Presence / Activity Card -->
             <div id="presence-card" class="w-full bg-white/[0.03] border border-white/[0.07] rounded-xl p-2.5 mb-3.5 flex items-center gap-2.5 text-left">
                 <div class="relative shrink-0">
-                    <img id="presence-avatar" src="assets/pfp.webp" class="w-9 h-9 rounded-lg object-cover" alt="Discord">
+                    <img id="presence-avatar" src="assets/pfp.gif" class="w-9 h-9 rounded-lg object-cover" alt="Discord">
                     <span id="discord-status-dot" class="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-emerald-400 border-2 border-[#121212]"></span>
                 </div>
                 <div class="overflow-hidden flex-1">
@@ -110,28 +110,40 @@
             <!-- Divider -->
             <div class="w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent mb-3"></div>
 
-            <!-- Bottom Bar: Audio Track Info (with Album Cover) & Profile Views -->
-            <div class="w-full flex items-center justify-between text-[11px] text-white/55 px-0.5">
-                <!-- Now Playing + Album Cover -->
-                <div class="flex items-center gap-2 overflow-hidden max-w-[70%]">
-                    <img id="display-album-art" src="assets/albummm.png" alt="Album Cover" class="w-7 h-7 rounded-md object-cover border border-white/15 shrink-0 shadow-md">
-                    <button onclick="togglePlayPause()" class="w-5 h-5 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white shrink-0 transition-colors">
-                        <i id="play-pause-icon" class="fas fa-play text-[9px]"></i>
-                    </button>
-                    <div class="truncate font-mono-custom text-[10px] text-white/80">
-                        <span id="display-song-title">Drowning - Amotti</span>
+           <!-- Bottom Bar: Audio Track Info, Seek Bar & Profile Views -->
+            <div class="w-full flex flex-col gap-2 text-[11px] text-white/55 px-0.5">
+                <!-- Felső rész: Borító + Cím + Csúszka -->
+                <div class="w-full flex items-center gap-2.5">
+                    <!-- Album Cover -->
+                    <img id="display-album-art" src="assets/albummm.png" alt="Album Cover" class="w-9 h-9 rounded-lg object-cover border border-white/15 shrink-0 shadow-md">
+                    
+                    <!-- Song Title + Seek Bar -->
+                    <div class="flex-1 min-w-0 flex flex-col gap-1">
+                        <!-- Zene címe -->
+                        <div class="truncate font-mono-custom text-[10px] text-white/85 text-left">
+                            <span id="display-song-title">Drowning - Amotti</span>
+                        </div>
+
+                        <!-- Play gomb + Aktuális idő + Csúszka + Teljes hossz -->
+                        <div class="flex items-center gap-1.5 w-full">
+                            <button onclick="togglePlayPause()" class="w-4 h-4 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white shrink-0 transition-colors">
+                                <i id="play-pause-icon" class="fas fa-play text-[8px]"></i>
+                            </button>
+                            <span id="current-time" class="font-mono-custom text-[9px] text-white/60 w-6 text-right shrink-0">0:00</span>
+                            <input type="range" id="seek-slider" min="0" max="100" step="0.1" value="0" oninput="seekAudio(this.value)" class="seek-slider flex-1 min-w-0">
+                            <span id="total-duration" class="font-mono-custom text-[9px] text-white/60 w-6 text-left shrink-0">0:00</span>
+                        </div>
                     </div>
                 </div>
 
-                <!-- Profile Views Counter -->
-                <div class="flex items-center gap-1 font-mono-custom text-[10px] bg-white/[0.04] px-2 py-0.5 rounded-full border border-white/[0.06]" title="Profile Views">
-                    <i class="far fa-eye text-white/70"></i>
-                    <span id="view-counter">0</span>
+                <!-- Alsó sor: Látogatószámláló jobbra igazítva a lejátszó alatt -->
+                <div class="w-full flex justify-end">
+                    <div class="flex items-center gap-1 font-mono-custom text-[10px] bg-white/[0.04] px-2 py-0.5 rounded-full border border-white/[0.06]" title="Profile Views">
+                        <i class="far fa-eye text-white/70"></i>
+                        <span id="view-counter">0</span>
+                    </div>
                 </div>
             </div>
-
-        </div>
-    </main>
 
     <!-- Toast Notification -->
     <div id="toast"></div>
@@ -147,7 +159,7 @@
             bio: "A winner is just a loser who tried once more... Your limits only exist in your mind.",
             location: "Hungary",
             discordTag: "Kryxi_999",
-            avatarUrl: "assets/pfp.webp",
+            avatarUrl: "assets/pfp.gif",
             bgUrl: "assets/background.mp4",
             audioUrl: "assets/songg.mp3",
             albumArtUrl: "assets/albummm.png",
@@ -192,6 +204,7 @@
             initViewsCounter();
             initParticles();
             initCardTilt();
+            initAudioSeek();
             updateDiscordStatus();
             setInterval(updateDiscordStatus, 15000);
 
@@ -404,6 +417,50 @@
                 audio.pause();
                 icon.className = 'fas fa-play text-[9px]';
             }
+        }
+
+        // ==========================================
+        // ZENE IDŐVONAL (SEEK BAR & IDŐKIJELZÉS)
+        // ==========================================
+        function formatTime(seconds) {
+            if (isNaN(seconds) || !isFinite(seconds)) return "0:00";
+            const mins = Math.floor(seconds / 60);
+            const secs = Math.floor(seconds % 60);
+            return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+        }
+
+        function initAudioSeek() {
+            const audio = document.getElementById('bg-audio');
+            const seekSlider = document.getElementById('seek-slider');
+            const currentTimeEl = document.getElementById('current-time');
+            const durationEl = document.getElementById('total-duration');
+            if (!audio || !seekSlider) return;
+
+            const updateDuration = () => {
+                if (audio.duration && isFinite(audio.duration)) {
+                    seekSlider.max = audio.duration;
+                    durationEl.textContent = formatTime(audio.duration);
+                }
+            };
+
+            audio.addEventListener('loadedmetadata', updateDuration);
+            audio.addEventListener('durationchange', updateDuration);
+            if (audio.readyState >= 1) updateDuration();
+
+            audio.addEventListener('timeupdate', () => {
+                seekSlider.value = audio.currentTime;
+                currentTimeEl.textContent = formatTime(audio.currentTime);
+                const percent = audio.duration ? (audio.currentTime / audio.duration) * 100 : 0;
+                seekSlider.style.background = `linear-gradient(to right, rgba(255,255,255,0.85) ${percent}%, rgba(255,255,255,0.18) ${percent}%)`;
+            });
+        }
+
+        function seekAudio(val) {
+            const audio = document.getElementById('bg-audio');
+            const currentTimeEl = document.getElementById('current-time');
+            if (!audio) return;
+            audio.currentTime = parseFloat(val);
+            currentTimeEl.textContent = formatTime(audio.currentTime);
         }
 
         function setVolume(val) {

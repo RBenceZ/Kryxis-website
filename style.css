@@ -170,12 +170,12 @@ body, html {
 }
 
 /* Custom Range Slider */
-input[type="range"] {
+input[type="range"].seek-slider {
     -webkit-appearance: none;
     appearance: none;
-    background: rgba(255, 255, 255, 0.15);
-    height: 4px;
+    height: 3px;
     border-radius: 999px;
+    background: rgba(255, 255, 255, 0.18);
     cursor: pointer;
 }
 
